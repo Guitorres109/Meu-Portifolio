@@ -41,10 +41,17 @@ header nav ul li a {
     color: var(--branco);
     font-weight: bold;
     transition: 0.3s;
+    font-family: "Roboto", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: weight;
+    font-style: normal;
+    font-variation-settings:
+    "wdth" 100;
 }
 
 header nav ul li a:hover {
     color: var(--dourado);
+    text-decoration: underline;
 }
 
 /* ========================= */
@@ -116,7 +123,8 @@ header nav ul li a:hover {
 .projetos {
     padding: 60px 10%;
     background-color: var(--fundo);
-    border-radius: 20px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
     text-align: center;
 }
 
@@ -133,9 +141,10 @@ header nav ul li a:hover {
 
 .card {
     background-color: var(--cinza);
-    height: 350px;
+    height: auto;
     border-radius: 10px;
     transition: transform 0.3s, box-shadow 0.3s;
+    position: relative; /* necessário para o absolute funcionar */
 }
 
 .card:hover {
@@ -143,28 +152,109 @@ header nav ul li a:hover {
     box-shadow: 0 10px 20px rgba(0,0,0,0.5);
 }
 
-.card img{
+.card img {
     width: 100%;
     height: auto;
+    display: block;
     border-top-left-radius: 10px;
     border-top-right-radius: 10px;
 }
 
-.card-content{
+.card-content {
     width: 100%;
     height: auto;
     padding: 20px;
     display: flex;
-    align-items: left;
-    justify-content: center;
     flex-direction: column;
     text-align: left;
     gap: 10px;
 }
 
-.card-content p,a{
+/* Lista corrigida */
+.card-list {
+    width: 100%;
+}
+
+/* Grid corrigido */
+.card ul {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    width: 100%;
+    gap: 5px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Imagens da lista */
+.card ul img {
+    width: 100%;
+    height: 30px;
+    object-fit: contain;
+}
+
+/* Texto */
+.card p {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.card-content p,
+.card-content a {
     color: var(--links);
-    max-height:10px ;
+}
+
+.formacao-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.formacao{
+    background-color: var(--cinza);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.formacao h2 {
+    margin-top: 20px;
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.formacao-container{
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    justify-content: center;
+}
+
+.formacao-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    width: 80%;
+    padding-left:50px;
+}
+
+.formacao-item img {
+    width: 100px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.formacao-content h3 {
+    font-size: 1.2rem;
+}
+
+.formacao-content p {
+    font-size: 0.9rem;
+    margin-top: 5px;
 }
 
 /* ========================= */
@@ -230,13 +320,11 @@ header nav ul li a:hover {
     align-items: center;
     justify-content: center;
     flex-direction: column;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
 }
 
 .carreira h2 {
     margin-top: 20px;
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     margin-bottom: 40px;
     text-align: center;
 }
@@ -324,123 +412,205 @@ footer .redes ul li a:hover {
 /* RESPONSIVIDADE            */
 /* ========================= */
 
-@media (max-width: 1175px) {
-    .projetos-container{
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-/* Tablets (até 1024px) */
-@media (max-width: 1024px) {
-
-    header {
-        padding: 20px 5%;
+    @media (max-width: 1175px) {
+        .projetos-container{
+            grid-template-columns: repeat(2, 1fr);
+        }
     }
 
-    .content-hero {
-        flex-direction: column;
-        height: auto;
-        text-align: center;
-        border-radius: 0;
+    /* Tablets (até 1024px) */
+    @media (max-width: 1024px) {
+
+        header {
+            padding: 20px 5%;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header img{
+            display: none;
+        }
+
+        .content-hero {
+            flex-direction: column;
+            height: auto;
+            text-align: left;
+            border-radius: 0;
+        }
+
+        .content-hero-h1 h1 {
+            font-size: 10vw;
+        }
+
+        .minha-foto {
+            position: static;
+            width: 250px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .carreira-container {
+            grid-template-columns: repeat(1, 1fr);
+        }
+        .formacao-container {
+            grid-template-columns: repeat(1, 1fr);
+        }
     }
 
-    .content-hero-h1 h1 {
-        font-size: 10vw;
+
+    /* Celulares (até 768px) */
+    @media (max-width: 768px) {
+
+        header {
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        header img{
+            display: none;
+        }
+
+        header nav ul {
+            align-items: center;
+        }
+
+        .sobre-mim {
+            flex-direction: column;
+            align-items: center;
+            text-align: left;
+        }
+
+        .sobre-mim-content {
+            text-align: left;
+        }
+
+        .projetos-container {
+            grid-template-columns: 1fr;
+        }
+
+        .card{
+            height: 400px;
+        }
+
+        .estudo {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .carreira-container {
+            grid-template-columns: 1fr;
+        }
+
+        .carreira-item {
+            width: 100%;
+            padding-left: 15px;
+        }
+
+        .carreira-item img {
+            width: 80px;
+        }
+        .formacao-container {
+            grid-template-columns: 1fr;
+        }
+
+        .formacao-item {
+            width: 100%;
+            padding-left: 15px;
+        }
+
+        .formacao-item img {
+            width: 80px;
+        }
     }
 
-    .minha-foto {
-        position: static;
-        width: 250px;
-        margin-top: 20px;
-        display: none;
+
+    /* Celulares pequenos (até 480px) */
+    @media (max-width: 480px) {
+
+        .content-hero-h1 h1 {
+            font-size: 12vw;
+            letter-spacing: 2px;
+        }
+
+        .minha-foto {
+            width: 200px;
+        }
+
+        .sobre-mim img {
+            width: 100%;
+        }
+
+        .card{
+            height: 300px;
+        }
+
+        .card img {
+            height: auto;
+        }
+
+        footer img {
+            width: 140px;
+        }
+
+        footer .redes ul {
+            gap: 15px;
+        }
     }
 
-    .carreira-container {
-        grid-template-columns: repeat(1, 1fr);
+    /* Celulares muito pequenos (até 320px) */
+    @media (max-width: 320px) {
+        header {
+            padding: 10px;
+            gap: 10px;
+            height: 50px;
+        }
+
+
+        .content-hero-h1 h1 {
+            font-size: 14vw;
+            letter-spacing: 1px;
+        }
+
+        .sobre-mim {
+            padding: 30px 5%;
+        }
+
+        .sobre-mim h2 {
+            font-size: 1.8rem;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .estudo-content h2 {
+            font-size: 1.8rem;
+        }
+
+        .carreira h2 {
+            font-size: 1.8rem;
+        }
+
+        .carreira-item {
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .carreira-item img {
+            width: 60px;
+        }
+
+        footer {
+            padding: 30px 5%;
+        }
+
+        footer img {
+            width: 120px;
+        }
+
+        footer .redes ul {
+            gap: 10px;
+        }
     }
-}
-
-
-/* Celulares (até 768px) */
-@media (max-width: 768px) {
-
-    header {
-        flex-direction: column;
-        gap: 20px;
-    }
-
-    header nav ul {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .sobre-mim {
-        flex-direction: column;
-        align-items: center;
-        text-align: left;
-    }
-
-    .sobre-mim-content {
-        text-align: left;
-    }
-
-    .projetos-container {
-        grid-template-columns: 1fr;
-    }
-
-    .card{
-        height: 400px;
-    }
-
-    .estudo {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .carreira-container {
-        grid-template-columns: 1fr;
-    }
-
-    .carreira-item {
-        width: 100%;
-        padding-left: 15;
-    }
-
-    .carreira-item img {
-        width: 80px;
-    }
-}
-
-
-/* Celulares pequenos (até 480px) */
-@media (max-width: 480px) {
-
-    .content-hero-h1 h1 {
-        font-size: 12vw;
-        letter-spacing: 2px;
-    }
-
-    .minha-foto {
-        width: 200px;
-    }
-
-    .sobre-mim img {
-        width: 100%;
-    }
-
-    .card{
-        height: 300px;
-    }
-
-    .card img {
-        height: auto;
-    }
-
-    footer img {
-        width: 140px;
-    }
-
-    footer .redes ul {
-        gap: 15px;
-    }
-}
