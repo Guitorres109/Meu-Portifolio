@@ -5,8 +5,9 @@
     --verde: rgb(76, 175, 80);
     --cinza: rgb(44, 44, 44);  
     --dourado: rgb(236, 204, 23);
+    --links: rgb(163, 196, 245);
 }
-p, h3, li, a{
+p, h3, li{
     font-family: "Roboto", sans-serif;
   font-optical-sizing: auto;
   font-weight: weight;
